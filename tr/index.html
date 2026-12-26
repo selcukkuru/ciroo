@@ -58,6 +58,10 @@
   .scrbox { aspect-ratio:390/780; background:#F4F8FC; border-radius:26px; overflow:hidden; }
   .scrbox img { border-radius:0 !important; }
   .step-chip.active { background:#153F70; color:#fff; border-color:#153F70; }
+  /* Telefonda başlık en fazla 3 satır */
+  .hero-h1 { font-size: clamp(24px, calc((100vw - 40px) / 11.6), 36px); text-wrap: balance; }
+  @media (min-width: 768px) { .hero-h1 { font-size: 48px; } }
+  @media (min-width: 1024px) and (max-width: 1199px) { .hero-h1 { font-size: 40px; } }
 </style>
 </head>
 <body class="bg-bg text-heading antialiased selection:bg-accent-light/20">
@@ -76,7 +80,7 @@
       <a class="text-sm font-medium text-body hover:text-accent" href="#sss">Sorular</a>
       <a class="text-sm font-medium text-bodydim hover:text-accent" href="/">EN</a>
     </div>
-    <a class="hidden md:flex items-center gap-2 bg-wa text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-wa-dark transition-colors" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+    <a class="hidden md:flex items-center gap-2 bg-wa text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-wa-dark transition-colors" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20i%C3%A7in%2010%20dakikal%C4%B1k%20demo%20istiyorum." target="_blank" rel="noopener">
       <span class="material-symbols-outlined text-[18px]">chat</span> WhatsApp
     </a>
   </div>
@@ -84,15 +88,18 @@
 
 <!-- 2. Hero -->
 <section class="relative pt-20 pb-14 md:pt-36 md:pb-24 hero-wash overflow-hidden">
-  <div class="max-w-[1200px] mx-auto px-5 grid lg:grid-cols-2 gap-x-12 gap-y-6 lg:gap-y-0 items-center">
+  <div class="max-w-[1200px] mx-auto px-5 grid lg:grid-cols-2 gap-x-12 gap-y-6 lg:gap-y-8 items-center">
     <div class="text-center lg:text-left lg:col-start-1 lg:row-start-1 lg:self-end">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-hairline mb-4 md:mb-6">
         <span class="w-2 h-2 rounded-full bg-wa animate-pulse"></span>
         <span class="text-sm font-semibold text-accent">Küçük dükkânlar için ciro takibi</span>
       </div>
-      <h1 class="text-[2rem] md:text-5xl font-extrabold tracking-tight text-heading lg:mb-5 leading-tight">
-        Dükkânda olmasanız da bugün ne kadar sattığınızı bilin.
+      <h1 class="hero-h1 font-extrabold tracking-tight text-heading mb-5 leading-tight">
+        Dükkânda olmasanız&nbsp;da bugün ne kadar sattığınızı bilin.
       </h1>
+      <p class="text-lg text-body max-w-xl mx-auto lg:mx-0">
+        Kasa programı gerekmez. Akşam kapanışta çalışanınız günün satışını ürün grubuna göre <b class="text-heading">1 dakikada</b> girer. Siz telefonunuzdan bugünü, bu haftayı ve en iyi ayınızı görürsünüz.
+      </p>
     </div>
     <div class="relative w-full max-w-[260px] md:max-w-[330px] mx-auto lg:col-start-2 lg:row-start-1 lg:row-span-2">
       <div class="phone"><div class="vid-wrap">
@@ -102,12 +109,9 @@
       <p class="text-center text-sm text-bodydim mt-3">40 saniyede Ciroo</p>
     </div>
     <div class="text-center lg:text-left lg:col-start-1 lg:row-start-2 lg:self-start">
-      <p class="text-lg text-body mb-8 max-w-xl mx-auto lg:mx-0">
-        Kasa programı gerekmez. Akşam kapanışta çalışanınız günün satışını ürün grubuna göre <b class="text-heading">1 dakikada</b> girer. Siz telefonunuzdan bugünü, bu haftayı ve en iyi ayınızı görürsünüz.
-      </p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-6">
-        <a class="px-7 py-4 bg-wa text-white rounded-xl font-bold hover:bg-wa-dark transition-colors flex items-center justify-center gap-2 whitespace-nowrap" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20i%C3%A7in%2010%20dakikal%C4%B1k%20bir%20g%C3%B6sterim%20istiyorum." target="_blank" rel="noopener">
-          <span class="material-symbols-outlined text-[20px]">chat</span> 10 dakikalık gösterim iste
+        <a class="px-7 py-4 bg-wa text-white rounded-xl font-bold hover:bg-wa-dark transition-colors flex items-center justify-center gap-2 whitespace-nowrap" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20i%C3%A7in%2010%20dakikal%C4%B1k%20demo%20istiyorum." target="_blank" rel="noopener">
+          <span class="material-symbols-outlined text-[20px]">chat</span> 10 dakikalık demo iste
         </a>
         <a class="px-7 py-4 bg-white border border-hairline text-heading rounded-xl font-bold hover:bg-bg transition-colors flex items-center justify-center whitespace-nowrap" href="#ornek">
           Örneği gör
@@ -176,7 +180,7 @@
       <article class="step-slide shrink-0 w-[82%] sm:w-[60%] lg:w-auto bg-white rounded-2xl border border-hairline p-5 flex flex-col" data-step="3">
         <div class="phone max-w-[220px] mx-auto w-full mb-5"><div class="scrbox"><img alt="Ciroo'ya Sor ekranı: geçen haftaya göre bu hafta" src="../assets/tr/ornek-answer.jpg" loading="lazy"></div></div>
         <div class="flex items-center gap-2 mb-2"><span class="w-7 h-7 rounded-full bg-accent text-white text-sm font-extrabold flex items-center justify-center">4</span><span class="text-sm font-semibold text-accent-light">Her an · Ciroo'ya Sor</span></div>
-        <h3 class="text-lg font-extrabold text-heading mb-2 leading-snug">Merak ettiğini sorar, cevabı cümleyle alır</h3>
+        <h3 class="text-lg font-extrabold text-heading mb-2 leading-snug">10 hazır soruya anında cevap</h3>
         <p class="text-body text-[15px]">"Geçen haftaya göre bu haftam nasıl?", "En iyi ayım hangisiydi?" gibi hazır sorulara dokunur, Ciroo kendi kayıtlarından cevaplar.</p>
       </article>
     </div>
@@ -246,8 +250,8 @@
   <div class="max-w-2xl mx-auto px-5 text-center">
     <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 tracking-tight">10 dakikada dükkânınızda ya da WhatsApp görüntülü aramayla gösterelim.</h2>
     <p class="text-white/75 text-lg mb-8">Uygun olduğunuz günü WhatsApp'tan yazmanız yeterli.</p>
-    <a class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-wa text-white rounded-xl font-bold hover:bg-wa-dark transition-colors" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20i%C3%A7in%2010%20dakikal%C4%B1k%20bir%20g%C3%B6sterim%20istiyorum." target="_blank" rel="noopener">
-      <span class="material-symbols-outlined text-[20px]">chat</span> WhatsApp'tan gösterim iste
+    <a class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-heading rounded-xl font-bold hover:bg-bg transition-colors" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20i%C3%A7in%2010%20dakikal%C4%B1k%20demo%20istiyorum." target="_blank" rel="noopener">
+      <span class="material-symbols-outlined text-[20px]">chat</span> WhatsApp'tan demo iste
     </a>
   </div>
 </section>
@@ -260,7 +264,7 @@
       <p class="text-white/70 max-w-xs text-sm">© 2026 Ciroo. Tüm hakları saklıdır.</p>
     </div>
     <div class="flex flex-col gap-3">
-      <a class="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm" href="https://wa.me/905542923015" target="_blank" rel="noopener"><span class="material-symbols-outlined text-[18px]">chat</span>WhatsApp</a>
+      <a class="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20i%C3%A7in%2010%20dakikal%C4%B1k%20demo%20istiyorum." target="_blank" rel="noopener"><span class="material-symbols-outlined text-[18px]">chat</span>WhatsApp</a>
       <a class="text-white/70 hover:text-white text-sm" href="/tr/gizlilik/">Gizlilik ve KVKK</a>
     </div>
   </div>
@@ -268,8 +272,8 @@
 
 <!-- Sabit WhatsApp (telefon) -->
 <div class="md:hidden fixed bottom-0 inset-x-0 z-50 px-3 py-2 bg-bg/90 backdrop-blur border-t border-hairline">
-  <a class="flex items-center justify-center gap-2 w-full py-3 bg-wa text-white rounded-xl font-bold hover:bg-wa-dark transition-colors" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
-    <span class="material-symbols-outlined text-[20px]">chat</span> WhatsApp'tan yaz
+  <a class="flex items-center justify-center gap-2 w-full py-3 bg-wa text-white rounded-xl font-bold hover:bg-wa-dark transition-colors" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20i%C3%A7in%2010%20dakikal%C4%B1k%20demo%20istiyorum." target="_blank" rel="noopener">
+    <span class="material-symbols-outlined text-[20px]">chat</span> 10 dakikalık demo iste
   </a>
 </div>
 <div class="md:hidden h-16 bg-heading"></div>
