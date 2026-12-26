@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Ciroo — Günlük cironuzu 2 dakikada takip edin</title>
+<title>Ciroo — Dükkânınızın günlük cirosu telefonunuzda</title>
+<meta name="description" content="Kasa programı olmadan, akşam kapanışta 1 dakikada girilen rakamlarla günlük, haftalık ve aylık cironuzu telefonunuzdan görün. İlk ay ücretsiz, kurulum dahil.">
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <!-- Material Symbols -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-<!-- Google Fonts: Inter (uygulamada kullanılan font — GoogleFonts.interTextTheme()) -->
+<!-- Google Fonts: Inter (uygulamada kullanılan font) -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- Tailwind Config — Ciroo uygulamasının gerçek renk paletiyle (lib/main.dart) birebir -->
+<!-- Tailwind Config — Ciroo uygulamasının renk paletiyle (lib/main.dart) birebir -->
 <script id="tailwind-config">
   tailwind.config = {
     theme: {
@@ -26,16 +27,12 @@
           bodydim: "#71839A",
           "accent-light": "#1671B8",
           accent: "#153F70",
-          "accent-dark": "#0B2545"
+          "accent-dark": "#0B2545",
+          wa: "#1FAF5A",
+          "wa-dark": "#178A47"
         },
-        fontFamily: {
-          sans: ["Inter", "sans-serif"]
-        },
-        borderRadius: {
-          xl: "14px",
-          "2xl": "16px",
-          "3xl": "20px"
-        }
+        fontFamily: { sans: ["Inter", "sans-serif"] },
+        borderRadius: { xl: "14px", "2xl": "16px", "3xl": "20px" }
       }
     }
   }
@@ -43,208 +40,239 @@
 <style>
   body { font-family: 'Inter', sans-serif; }
   .card-shadow { box-shadow: 0 4px 14px rgba(21, 63, 112, 0.08); }
-  .hero-wash {
-    background: radial-gradient(circle at 50% 0%, rgba(22, 113, 184, 0.08) 0%, rgba(244, 248, 252, 1) 65%);
-  }
+  .hero-wash { background: radial-gradient(circle at 50% 0%, rgba(22, 113, 184, 0.08) 0%, rgba(244, 248, 252, 1) 65%); }
+  .phone { background:#0B2545; border-radius:34px; padding:9px; box-shadow:0 25px 50px -12px rgba(11,37,69,.35); }
+  .phone img { border-radius:26px; display:block; width:100%; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
 </style>
 </head>
 <body class="bg-bg text-heading antialiased selection:bg-accent-light/20">
 
 <!-- 1. Nav -->
-<nav class="fixed top-0 w-full z-50 bg-bg/80 backdrop-blur-xl border-b border-hairline">
-  <div class="flex justify-between items-center max-w-[1280px] mx-auto px-6 h-28">
-    <div class="flex items-center gap-3">
-      <img alt="Ciroo" class="h-[88px] w-[88px] object-contain shrink-0" src="../assets/ciroo-logo.png">
-      <span class="font-extrabold text-3xl text-heading tracking-tight">Ciroo</span>
-    </div>
-    <div class="hidden md:flex items-center gap-8">
-      <a class="text-sm font-medium text-body hover:text-accent transition-colors" href="#nasil-calisir">Nasıl Çalışır</a>
-      <a class="text-sm font-medium text-body hover:text-accent transition-colors" href="#ozellikler">Özellikler</a>
-      <a class="text-sm font-medium text-body hover:text-accent transition-colors" href="#fiyatlandirma">Erişim</a>
-      <a class="text-sm font-medium text-bodydim hover:text-accent transition-colors" href="/">EN</a>
-    </div>
-    <a class="hidden md:flex items-center justify-center bg-accent text-white px-6 py-3 rounded-xl text-sm font-bold hover:bg-accent-dark transition-all active:scale-95 shadow-sm" href="mailto:selcuk@ciroo.app?subject=Ciroo%20ile%20ilgileniyorum">
-      Bilgi Al
+<nav class="fixed top-0 w-full z-50 bg-bg/85 backdrop-blur-xl border-b border-hairline">
+  <div class="flex justify-between items-center max-w-[1200px] mx-auto px-5 h-20">
+    <a href="#" class="flex items-center gap-2">
+      <img alt="Ciroo" class="h-14 w-14 object-contain shrink-0" src="../assets/ciroo-logo.png">
+      <span class="font-extrabold text-2xl text-heading tracking-tight">Ciroo</span>
     </a>
-    <button class="md:hidden text-heading">
-      <span class="material-symbols-outlined">menu</span>
-    </button>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="text-sm font-medium text-body hover:text-accent" href="#ornek">Örnek</a>
+      <a class="text-sm font-medium text-body hover:text-accent" href="#ozellikler">Özellikler</a>
+      <a class="text-sm font-medium text-body hover:text-accent" href="#fiyat">Fiyat</a>
+      <a class="text-sm font-medium text-body hover:text-accent" href="#sss">Sorular</a>
+      <a class="text-sm font-medium text-bodydim hover:text-accent" href="/">EN</a>
+    </div>
+    <a class="flex items-center gap-2 bg-wa text-white px-4 md:px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-wa-dark transition-all active:scale-95" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+      <span class="material-symbols-outlined text-[18px]">chat</span> WhatsApp
+    </a>
   </div>
 </nav>
 
 <!-- 2. Hero -->
-<section class="relative pt-40 pb-16 md:pt-52 md:pb-28 hero-wash overflow-hidden">
-  <div class="max-w-[1280px] mx-auto px-6 relative z-10 flex flex-col items-center text-center">
-    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-hairline mb-8 card-shadow">
-      <span class="w-2 h-2 rounded-full bg-accent-light animate-pulse"></span>
-      <span class="text-xs font-bold tracking-widest text-accent uppercase">Ciroo Uygulamasını Tanıyın</span>
-    </div>
-    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-heading max-w-3xl mx-auto mb-4 leading-tight">
-      Günlük cironuzu 2 dakikada takip edin.
-    </h1>
-    <p class="text-lg md:text-xl font-semibold text-accent-light max-w-2xl mx-auto mb-4">
-      Kendi logonuz, kendi renkleriniz — uygulama işletmenize özel görünür.
-    </p>
-    <p class="text-lg text-body max-w-2xl mx-auto mb-10">
-      Küçük işletmeniz için kasa sistemi kurmadan, akşamları elinizle girdiğiniz basit bir rakamla — günlük, haftalık, aylık cironuzu görün.
-    </p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20 w-full sm:w-auto">
-      <a class="w-full sm:w-auto px-8 py-4 bg-accent text-white rounded-xl font-bold hover:bg-accent-dark transition-all active:scale-95 shadow-lg shadow-accent/20 flex items-center justify-center gap-2" href="mailto:selcuk@ciroo.app?subject=Ciroo%20ile%20ilgileniyorum">
-        Bilgi Al <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
-      </a>
-      <a class="w-full sm:w-auto px-8 py-4 bg-white border border-hairline text-heading rounded-xl font-bold hover:bg-bg transition-all active:scale-95 flex justify-center items-center" href="#nasil-calisir">
-        Nasıl Çalıştığını Gör
-      </a>
-    </div>
-
-    <!-- HERO GORSELI — gercek Manager ana ekrani screenshot'i -->
-    <div class="relative w-full max-w-[320px] md:max-w-[380px] mx-auto">
-      <div class="bg-heading rounded-[36px] p-2.5 shadow-2xl relative">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-5 bg-heading rounded-b-xl z-20"></div>
-        <div class="rounded-[28px] overflow-hidden h-[600px] md:h-[680px]">
-          <img alt="Ciroo yönetici ana ekranı" class="w-full h-full object-cover object-top" src="../assets/hero-manager-home.jpg">
-        </div>
+<section class="relative pt-32 pb-16 md:pt-40 md:pb-24 hero-wash overflow-hidden">
+  <div class="max-w-[1200px] mx-auto px-5 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="text-center lg:text-left">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-hairline mb-6 card-shadow">
+        <span class="w-2 h-2 rounded-full bg-wa animate-pulse"></span>
+        <span class="text-xs font-bold tracking-widest text-accent uppercase">Küçük dükkânlar için ciro takibi</span>
       </div>
-      <!-- Floating badge -->
-      <div class="absolute -right-6 md:-right-14 top-24 bg-white p-4 rounded-2xl card-shadow border border-hairline flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-green-600">
-          <span class="material-symbols-outlined">trending_up</span>
-        </div>
-        <div class="text-left">
-          <p class="text-xs font-semibold text-body">Bu hafta</p>
-          <p class="font-bold text-heading">+%18</p>
-        </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-heading mb-5 leading-tight">
+        Dükkânda olmasanız da bugün ne kadar sattığınızı bilin.
+      </h1>
+      <p class="text-lg text-body mb-8 max-w-xl mx-auto lg:mx-0">
+        Kasa programı gerekmez. Akşam kapanışta çalışanınız günün satışını ürün grubuna göre <b class="text-heading">1 dakikada</b> girer. Siz telefonunuzdan bugünü, bu haftayı ve en iyi ayınızı görürsünüz.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-6">
+        <a class="px-7 py-4 bg-wa text-white rounded-xl font-bold hover:bg-wa-dark transition-all active:scale-95 shadow-lg shadow-wa/20 flex items-center justify-center gap-2" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20i%C3%A7in%2010%20dakikal%C4%B1k%20bir%20g%C3%B6sterim%20istiyorum." target="_blank" rel="noopener">
+          <span class="material-symbols-outlined text-[20px]">chat</span> 10 dakikalık gösterim iste
+        </a>
+        <a class="px-7 py-4 bg-white border border-hairline text-heading rounded-xl font-bold hover:bg-bg transition-all flex items-center justify-center" href="#ornek">
+          Örnekle nasıl çalıştığını gör
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 justify-center lg:justify-start text-sm font-semibold text-body">
+        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-wa text-[18px]">check_circle</span>İlk ay ücretsiz</span>
+        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-wa text-[18px]">check_circle</span>Kurulumu ben yapıyorum</span>
+        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-wa text-[18px]">check_circle</span>Taahhüt yok</span>
+      </div>
+    </div>
+    <div class="relative w-full max-w-[300px] md:max-w-[330px] mx-auto">
+      <div class="phone"><img alt="Ciroo yönetici ana ekranı: bugün ₺4.740, bu hafta ₺21.860" src="../assets/tr/ornek-home.jpg"></div>
+      <div class="absolute -left-6 md:-left-16 top-36 bg-white p-3.5 rounded-2xl card-shadow border border-hairline flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-green-600"><span class="material-symbols-outlined">trending_up</span></div>
+        <div class="text-left"><p class="text-xs font-semibold text-body">Geçen haftaya göre</p><p class="font-bold text-heading">%12 artış</p></div>
+      </div>
+      <div class="absolute -right-4 md:-right-14 bottom-28 bg-white p-3.5 rounded-2xl card-shadow border border-hairline flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-accent-light/10 flex items-center justify-center text-accent-light"><span class="material-symbols-outlined">schedule</span></div>
+        <div class="text-left"><p class="text-xs font-semibold text-body">Günlük giriş</p><p class="font-bold text-heading">~1 dakika</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 3. Uc Ozellik Karti -->
-<section class="py-16 md:py-24 bg-surface" id="ozellikler">
-  <div class="max-w-[1280px] mx-auto px-6">
-    <div class="text-center max-w-2xl mx-auto mb-16">
-      <h2 class="text-3xl md:text-4xl font-extrabold text-heading mb-4 tracking-tight">Basit, hızlı, güvenilir.</h2>
-      <p class="text-body text-lg">Karmaşık bir POS sistemi değil — işinize tam oturan dört özellik.</p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="bg-bg rounded-3xl p-8 border border-hairline card-shadow">
-        <div class="w-12 h-12 rounded-2xl bg-accent-light/10 flex items-center justify-center mb-5">
-          <span class="material-symbols-outlined text-accent-light">edit_note</span>
-        </div>
-        <h3 class="text-xl font-bold text-heading mb-2">Kasa sistemi gerekmez</h3>
-        <p class="text-body">Elle veya kartla aldığınız günlük ciroyu, akşam kapanışta tek bir ekrandan girin.</p>
+<!-- 3. Sorun -->
+<section class="py-16 md:py-20 bg-surface border-y border-hairline">
+  <div class="max-w-[1200px] mx-auto px-5">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-heading mb-10 tracking-tight text-center">Tanıdık geldi mi?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-bg rounded-3xl p-7 border border-hairline">
+        <span class="material-symbols-outlined text-accent-light text-[32px] mb-3">menu_book</span>
+        <p class="text-lg font-semibold text-heading">Ciroyu deftere yazıyorsunuz ama ay sonunda ne kadar sattığınızı toplamak saatler alıyor.</p>
       </div>
-      <div class="bg-bg rounded-3xl p-8 border border-hairline card-shadow">
-        <div class="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center mb-5">
-          <span class="material-symbols-outlined text-accent">trending_up</span>
-        </div>
-        <h3 class="text-xl font-bold text-heading mb-2">Anlık trend görünümü</h3>
-        <p class="text-body">Günlük, haftalık ve aylık karşılaştırmaları otomatik olarak görün.</p>
+      <div class="bg-bg rounded-3xl p-7 border border-hairline">
+        <span class="material-symbols-outlined text-accent-light text-[32px] mb-3">call</span>
+        <p class="text-lg font-semibold text-heading">Dükkânda olmadığınız gün "bugün nasıldı?" diye çalışanınızı arıyorsunuz.</p>
       </div>
-      <div class="bg-bg rounded-3xl p-8 border border-hairline card-shadow">
-        <div class="w-12 h-12 rounded-2xl bg-accent-dark/10 flex items-center justify-center mb-5">
-          <span class="material-symbols-outlined text-accent-dark">mail</span>
-        </div>
-        <h3 class="text-xl font-bold text-heading mb-2">Haftalık e-posta raporu</h3>
-        <p class="text-body">Her hafta özet bir rapor kutunuza gelsin.</p>
-      </div>
-      <div class="bg-bg rounded-3xl p-8 border border-hairline card-shadow">
-        <div class="w-12 h-12 rounded-2xl bg-accent-light/10 flex items-center justify-center mb-5">
-          <span class="material-symbols-outlined text-accent-light">admin_panel_settings</span>
-        </div>
-        <h3 class="text-xl font-bold text-heading mb-2">Yönetici ve personel görünümü ayrı</h3>
-        <p class="text-body">Çalışanlarınız sadece günlük satış girer, siz ise raporları ve trendleri görürsünüz — herkes sadece görmesi gerekeni görür.</p>
+      <div class="bg-bg rounded-3xl p-7 border border-hairline">
+        <span class="material-symbols-outlined text-accent-light text-[32px] mb-3">help</span>
+        <p class="text-lg font-semibold text-heading">Hangi ürün grubunun kazandırdığını, geçen haftaya göre nerede olduğunuzu tahminle biliyorsunuz.</p>
       </div>
     </div>
+    <p class="text-center text-xl font-bold text-accent mt-10">Ciroo bunu, kasa sistemi kurmadan, telefonda çözer.</p>
   </div>
 </section>
 
-<!-- 4. Nasil Calisir -->
-<section class="py-16 md:py-24 bg-bg" id="nasil-calisir">
-  <div class="max-w-[1280px] mx-auto px-6">
-    <div class="text-center max-w-2xl mx-auto mb-20">
-      <h2 class="text-3xl md:text-4xl font-extrabold text-heading mb-4 tracking-tight">Nasıl çalışır?</h2>
-      <p class="text-body text-lg">Gerçek uygulama ekranlarıyla, iki adımda tüm resim.</p>
+<!-- 4. Ornek -->
+<section class="py-16 md:py-24 bg-bg" id="ornek">
+  <div class="max-w-[1200px] mx-auto px-5">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-bold tracking-widest text-accent-light uppercase">Örnek</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-heading mt-2 mb-4 tracking-tight">Kartal'da bir kırtasiyenin cumartesi günü</h2>
+      <p class="text-body text-lg">Ayşe Hanım'ın kırtasiyesinde kitap, oyuncak ve fotokopi de var. Hafta sonu dükkânda Emre duruyor. Ciroo ile bir gün şöyle geçiyor:</p>
     </div>
 
-    <!-- Adim 1: Revenue Entry -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
+    <!-- Adim 1 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-20">
       <div class="order-2 lg:order-1">
-        <span class="text-xs font-bold tracking-widest text-accent-light uppercase mb-3 inline-block">Adım 1</span>
-        <h3 class="text-2xl md:text-3xl font-extrabold text-heading mb-4">Kategori bazlı hızlı giriş</h3>
-        <p class="text-body text-lg">Ürün kategorilerinize göre düzenlenmiş ekrandan, akşam kapanışında tek dokunuşla günün cirosunu girin. Eğitim gerekmez.</p>
-      </div>
-      <div class="order-1 lg:order-2">
-        <!-- REVENUE ENTRY GORSELI — gercek screenshot -->
-        <div class="relative max-w-[300px] mx-auto">
-          <div class="bg-heading rounded-[32px] p-2.5 shadow-2xl">
-            <div class="rounded-[24px] overflow-hidden h-[520px]">
-              <img alt="Ciroo Revenue Entry ekranı" class="w-full h-full object-cover object-top" src="../assets/revenue-entry.jpg">
-            </div>
-          </div>
+        <div class="flex items-center gap-3 mb-3"><span class="w-9 h-9 rounded-full bg-accent text-white font-extrabold flex items-center justify-center">1</span><span class="text-sm font-bold text-accent-light tracking-wide">CUMARTESİ 20:00 · KAPANIŞ</span></div>
+        <h3 class="text-2xl md:text-3xl font-extrabold text-heading mb-4">Emre günün satışını 5 kutuya yazar</h3>
+        <p class="text-body text-lg mb-5">Kasadaki nakit ve kart toplamını ürün grubuna göre girer, isterse bir not ekler, <b class="text-heading">Gönder</b>'e basar. Emre sadece kendi girdiğini görür, toplam ciroyu ve raporları görmez.</p>
+        <div class="bg-white rounded-2xl border border-hairline card-shadow overflow-hidden max-w-md">
+          <table class="w-full text-left">
+            <tbody class="divide-y divide-hairline">
+              <tr><td class="px-5 py-2.5 text-body">Kırtasiye</td><td class="px-5 py-2.5 text-right font-semibold">₺2.150</td></tr>
+              <tr><td class="px-5 py-2.5 text-body">Kitap</td><td class="px-5 py-2.5 text-right font-semibold">₺1.480</td></tr>
+              <tr><td class="px-5 py-2.5 text-body">Oyuncak</td><td class="px-5 py-2.5 text-right font-semibold">₺600</td></tr>
+              <tr><td class="px-5 py-2.5 text-body">Fotokopi</td><td class="px-5 py-2.5 text-right font-semibold">₺320</td></tr>
+              <tr><td class="px-5 py-2.5 text-body">Diğer</td><td class="px-5 py-2.5 text-right font-semibold">₺190</td></tr>
+              <tr class="bg-bg"><td class="px-5 py-3 font-extrabold">Günün cirosu</td><td class="px-5 py-3 text-right font-extrabold text-accent">₺4.740</td></tr>
+            </tbody>
+          </table>
         </div>
+      </div>
+      <div class="order-1 lg:order-2"><div class="phone max-w-[280px] mx-auto"><img alt="Ciroo ciro giriş ekranı, kırtasiye örneği" src="../assets/tr/ornek-entry.jpg"></div></div>
+    </div>
+
+    <!-- Adim 2 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-20">
+      <div><div class="phone max-w-[280px] mx-auto"><img alt="Ciroo ana ekran: bugün ₺4.740, bu hafta ₺21.860, %12 artış" src="../assets/tr/ornek-home.jpg"></div></div>
+      <div>
+        <div class="flex items-center gap-3 mb-3"><span class="w-9 h-9 rounded-full bg-accent text-white font-extrabold flex items-center justify-center">2</span><span class="text-sm font-bold text-accent-light tracking-wide">20:05 · AYŞE HANIM EVDE</span></div>
+        <h3 class="text-2xl md:text-3xl font-extrabold text-heading mb-4">Telefonu açar, günü tek bakışta görür</h3>
+        <p class="text-body text-lg">Bugün <b class="text-heading">₺4.740</b>. Bu hafta <b class="text-heading">₺21.860</b>, geçen haftanın aynı günlerine göre <b class="text-green-700">%12 fazla</b>. Kimseyi aramasına gerek kalmaz.</p>
       </div>
     </div>
 
-    <!-- Adim 2: Reports / Best Month -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <div>
-        <!-- REPORTS / BEST MONTH GORSELI — gercek screenshot -->
-        <div class="relative max-w-[300px] mx-auto">
-          <div class="bg-heading rounded-[32px] p-2.5 shadow-2xl">
-            <div class="rounded-[24px] overflow-hidden h-[520px]">
-              <img alt="Ciroo Reports — Best Month ekranı" class="w-full h-full object-cover object-top" src="../assets/reports-best-month.jpg">
-            </div>
-          </div>
-        </div>
+    <!-- Adim 3 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-20">
+      <div class="order-2 lg:order-1">
+        <div class="flex items-center gap-3 mb-3"><span class="w-9 h-9 rounded-full bg-accent text-white font-extrabold flex items-center justify-center">3</span><span class="text-sm font-bold text-accent-light tracking-wide">AY SONU · RAPORLAR</span></div>
+        <h3 class="text-2xl md:text-3xl font-extrabold text-heading mb-4">Hangi ay, hangi ürün grubu kazandırdı?</h3>
+        <p class="text-body text-lg">Raporlar en iyi ayı ve ürün gruplarının payını hesaplar. Bu örnekte en iyi ay okul dönemi olan Eylül: <b class="text-heading">₺148.300</b>, yaklaşık yarısı kırtasiyeden. Ayşe Hanım gelecek Eylül'e hangi stokla gireceğini buna göre planlar.</p>
       </div>
+      <div class="order-1 lg:order-2"><div class="phone max-w-[280px] mx-auto"><img alt="Ciroo raporlar ekranı: en iyi ay Eylül 2026" src="../assets/tr/ornek-reports.jpg"></div></div>
+    </div>
+
+    <!-- Adim 4 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div><div class="phone max-w-[280px] mx-auto"><img alt="Ciroo'ya Sor ekranı: geçen haftaya göre bu hafta" src="../assets/tr/ornek-answer.jpg"></div></div>
       <div>
-        <span class="text-xs font-bold tracking-widest text-accent-light uppercase mb-3 inline-block">Adım 2</span>
-        <h3 class="text-2xl md:text-3xl font-extrabold text-heading mb-4">Aylık büyüme grafiği</h3>
-        <p class="text-body text-lg">En iyi ayınızı, haftalık/aylık trendinizi ve ürün kategori kırılımını tek bakışta görün — hesaplama sizin yerinize yapılır.</p>
+        <div class="flex items-center gap-3 mb-3"><span class="w-9 h-9 rounded-full bg-accent text-white font-extrabold flex items-center justify-center">4</span><span class="text-sm font-bold text-accent-light tracking-wide">CİROO'YA SOR</span></div>
+        <h3 class="text-2xl md:text-3xl font-extrabold text-heading mb-4">Merak ettiğini sorar, cevabı cümleyle alır</h3>
+        <p class="text-body text-lg">"Geçen haftaya göre bu haftam nasıl?", "En çok satan kategorim hangisi?", "En iyi ayım hangisiydi?" gibi hazır sorulara dokunur, Ciroo kendi kayıtlarından cevaplar.</p>
       </div>
     </div>
+
+    <p class="text-center text-sm text-bodydim mt-14">Örnekteki dükkân, isimler ve rakamlar temsilidir. Ekranlar uygulamanın tasarımıyla hazırlanmıştır; ürün grupları her dükkâna göre ayarlanır.</p>
   </div>
 </section>
 
-<!-- 5. Erisim (Turkiye - yakinda) -->
-<section class="py-16 md:py-24 bg-surface border-y border-hairline" id="fiyatlandirma">
-  <div class="max-w-[1280px] mx-auto px-6">
-    <div class="max-w-2xl mx-auto bg-bg rounded-3xl p-10 md:p-14 border border-hairline card-shadow text-center">
-      <div class="w-14 h-14 rounded-2xl bg-accent-light/10 flex items-center justify-center mx-auto mb-6">
-        <span class="material-symbols-outlined text-accent-light text-[28px]">schedule</span>
-      </div>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-heading mb-4 tracking-tight">Türkiye'de yakında</h2>
-      <p class="text-body text-lg mb-8">
-        Ciroo şu anda Hollanda ve Belçika'daki işletmeler için sunuluyor. Türkiye için erişim ve fiyatlandırma netleşince duyuracağız. Haber almak isterseniz bize yazın:
-      </p>
-      <a class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-white rounded-xl font-bold hover:bg-accent-dark transition-all active:scale-95 shadow-lg shadow-accent/20" href="mailto:info@yorda.web.tr?subject=Ciroo%20T%C3%BCrkiye%20-%20Haber%20almak%20istiyorum">
-        <span class="material-symbols-outlined text-[20px]">mail</span>
-        info@yorda.web.tr
+<!-- 5. Ozellikler -->
+<section class="py-16 md:py-24 bg-surface border-y border-hairline" id="ozellikler">
+  <div class="max-w-[1200px] mx-auto px-5">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-heading mb-4 tracking-tight">Neler var?</h2>
+      <p class="text-body text-lg">Karmaşık bir kasa programı değil. Küçük bir dükkânın ihtiyacı olan kadarı.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-bg rounded-3xl p-7 border border-hairline"><span class="material-symbols-outlined text-accent-light text-[28px]">edit_note</span><h3 class="text-lg font-bold mt-3 mb-1">Kasa sistemi gerekmez</h3><p class="text-body">Günün satışını kapanışta tek ekrandan, ürün grubuna göre girersiniz.</p></div>
+      <div class="bg-bg rounded-3xl p-7 border border-hairline"><span class="material-symbols-outlined text-accent-light text-[28px]">admin_panel_settings</span><h3 class="text-lg font-bold mt-3 mb-1">Çalışan girer, patron görür</h3><p class="text-body">Çalışanlarınız sadece satış girer. Toplamları, raporları ve trendleri siz görürsünüz.</p></div>
+      <div class="bg-bg rounded-3xl p-7 border border-hairline"><span class="material-symbols-outlined text-accent-light text-[28px]">trending_up</span><h3 class="text-lg font-bold mt-3 mb-1">Haftalık ve aylık karşılaştırma</h3><p class="text-body">Bu hafta geçen haftaya, bu ay geçen aya göre nerede olduğunuzu otomatik görürsünüz.</p></div>
+      <div class="bg-bg rounded-3xl p-7 border border-hairline"><span class="material-symbols-outlined text-accent-light text-[28px]">mail</span><h3 class="text-lg font-bold mt-3 mb-1">Pazartesi e-posta özeti</h3><p class="text-body">Her pazartesi geçen haftanın özeti e-postanıza gelir.</p></div>
+      <div class="bg-bg rounded-3xl p-7 border border-hairline"><span class="material-symbols-outlined text-accent-light text-[28px]">auto_awesome</span><h3 class="text-lg font-bold mt-3 mb-1">Ciroo'ya Sor</h3><p class="text-body">"Bu ay ne kazandım?" gibi sorulara dokunun, cevabı tek cümleyle alın.</p></div>
+      <div class="bg-bg rounded-3xl p-7 border border-hairline"><span class="material-symbols-outlined text-accent-light text-[28px]">table_view</span><h3 class="text-lg font-bold mt-3 mb-1">Excel'e aktarma</h3><p class="text-body">Kayıtlarınızı istediğiniz zaman dosya olarak indirip muhasebecinizle paylaşırsınız.</p></div>
+    </div>
+    <p class="text-center text-body mt-10">Kırtasiye, butik, çiçekçi, kitapçı, pastane… <b class="text-heading">Kasa programı olmayan, çalışanı olan</b> her küçük dükkân için.</p>
+  </div>
+</section>
+
+<!-- 6. Fiyat -->
+<section class="py-16 md:py-24 bg-bg" id="fiyat">
+  <div class="max-w-[1200px] mx-auto px-5">
+    <div class="max-w-xl mx-auto bg-white rounded-3xl p-8 md:p-12 border border-hairline card-shadow text-center">
+      <span class="inline-block px-3 py-1 rounded-full bg-wa/10 text-wa-dark text-xs font-bold tracking-widest uppercase mb-5">İlk ay ücretsiz</span>
+      <h2 class="text-2xl font-extrabold text-heading mb-2">Tek paket, her şey dahil</h2>
+      <p class="mb-6"><span class="text-5xl font-extrabold text-accent">399 TL</span><span class="text-body font-semibold"> / ay</span></p>
+      <ul class="text-left space-y-3 mb-8 max-w-sm mx-auto">
+        <li class="flex gap-3"><span class="material-symbols-outlined text-wa">check</span><span><b>Kurulumu ben yapıyorum:</b> ürün gruplarınızı, çalışan hesaplarını ve logonuzu tanımlarım.</span></li>
+        <li class="flex gap-3"><span class="material-symbols-outlined text-wa">check</span><span>Yönetici ve çalışan ekranı, raporlar, Ciroo'ya Sor</span></li>
+        <li class="flex gap-3"><span class="material-symbols-outlined text-wa">check</span><span>Pazartesi e-posta özeti ve Excel'e aktarma</span></li>
+        <li class="flex gap-3"><span class="material-symbols-outlined text-wa">check</span><span>Taahhüt yok, istediğiniz ay bırakırsınız.</span></li>
+      </ul>
+      <a class="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-4 bg-wa text-white rounded-xl font-bold hover:bg-wa-dark transition-all active:scale-95 shadow-lg shadow-wa/20" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%27yu%20bir%20ay%20%C3%BCcretsiz%20denemek%20istiyorum." target="_blank" rel="noopener">
+        <span class="material-symbols-outlined text-[20px]">chat</span> WhatsApp'tan yazın, ilk ayı ücretsiz başlatalım
       </a>
+      <p class="text-sm text-bodydim mt-4">Selçuk · Kartal, İstanbul</p>
     </div>
   </div>
 </section>
 
-<!-- 6. Footer -->
+<!-- 7. SSS -->
+<section class="py-16 md:py-20 bg-surface border-t border-hairline" id="sss">
+  <div class="max-w-2xl mx-auto px-5">
+    <h2 class="text-3xl font-extrabold text-heading mb-8 tracking-tight text-center">Sık sorulanlar</h2>
+    <div class="space-y-3">
+      <details class="bg-bg rounded-2xl border border-hairline p-5"><summary class="flex justify-between items-center font-bold">Kasa programım ya da POS cihazım yok, kullanabilir miyim?<span class="material-symbols-outlined chev transition-transform">expand_more</span></summary><p class="text-body mt-3">Evet, Ciroo tam olarak bunun için. Günün toplamını ürün grubuna göre elle girersiniz, hesaplamayı Ciroo yapar.</p></details>
+      <details class="bg-bg rounded-2xl border border-hairline p-5"><summary class="flex justify-between items-center font-bold">Çalışanlarım toplam ciroyu görür mü?<span class="material-symbols-outlined chev transition-transform">expand_more</span></summary><p class="text-body mt-3">Hayır. Çalışan hesabı sadece günlük satış girer. Toplamları, raporları ve karşılaştırmaları yönetici hesabı görür.</p></details>
+      <details class="bg-bg rounded-2xl border border-hairline p-5"><summary class="flex justify-between items-center font-bold">Kurulum ne kadar sürer, ben ne yapmalıyım?<span class="material-symbols-outlined chev transition-transform">expand_more</span></summary><p class="text-body mt-3">Ürün gruplarınızı ve kimlerin giriş yapacağını söylemeniz yeterli. Hesapları ben açarım, size ve çalışanınıza nasıl kullanılacağını 10 dakikada gösteririm.</p></details>
+      <details class="bg-bg rounded-2xl border border-hairline p-5"><summary class="flex justify-between items-center font-bold">İlk ayın sonunda ne olur?<span class="material-symbols-outlined chev transition-transform">expand_more</span></summary><p class="text-body mt-3">Devam etmek isterseniz aylık 399 TL ile sürer. İstemezseniz bırakırsınız, taahhüt yok.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Son cagri -->
+<section class="py-16 md:py-20 bg-accent">
+  <div class="max-w-2xl mx-auto px-5 text-center">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 tracking-tight">10 dakikada dükkânınızda gösterelim.</h2>
+    <p class="text-white/75 text-lg mb-8">Uygun olduğunuz günü WhatsApp'tan yazmanız yeterli.</p>
+    <a class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-wa text-white rounded-xl font-bold hover:bg-wa-dark transition-all active:scale-95" href="https://wa.me/905542923015?text=Merhaba%2C%20Ciroo%20i%C3%A7in%2010%20dakikal%C4%B1k%20bir%20g%C3%B6sterim%20istiyorum." target="_blank" rel="noopener">
+      <span class="material-symbols-outlined text-[20px]">chat</span> WhatsApp'tan gösterim iste
+    </a>
+  </div>
+</section>
+
+<!-- 9. Footer -->
 <footer class="bg-heading w-full">
-  <div class="flex flex-col md:flex-row justify-between items-start gap-10 max-w-[1280px] mx-auto px-6 py-16">
-    <div class="flex flex-col gap-4">
+  <div class="flex flex-col md:flex-row justify-between items-start gap-8 max-w-[1200px] mx-auto px-5 py-12">
+    <div class="flex flex-col gap-3">
       <span class="font-extrabold text-xl text-white">Ciroo</span>
-      <p class="text-white/50 max-w-xs text-sm">
-        Bir Yorda ürünüdür. © 2026 Yorda. Tüm hakları saklıdır.
-      </p>
+      <p class="text-white/50 max-w-xs text-sm">Bir Yorda ürünüdür. © 2026 Yorda. Tüm hakları saklıdır.</p>
     </div>
-    <div class="flex flex-col gap-4">
-      <a class="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm" href="mailto:selcuk@ciroo.app">
-        <span class="material-symbols-outlined text-[18px]">mail</span>
-        selcuk@ciroo.app
-      </a>
-      <a class="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm" href="https://wa.me/905542923015" target="_blank" rel="noopener">
-        <span class="material-symbols-outlined text-[18px]">chat</span>
-        WhatsApp
-      </a>
-      <a class="text-white/70 hover:text-white transition-colors text-sm" href="/privacy">Gizlilik Politikası</a>
+    <div class="flex flex-col gap-3">
+      <a class="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm" href="https://wa.me/905542923015" target="_blank" rel="noopener"><span class="material-symbols-outlined text-[18px]">chat</span>WhatsApp</a>
+      <a class="text-white/70 hover:text-white text-sm" href="/privacy">Gizlilik Politikası</a>
     </div>
   </div>
 </footer>
